@@ -16,7 +16,7 @@
 <style>
 @font-face{font-family:Funnel;src:url(fonts/funnel.woff2) format("woff2");font-weight:300 800;font-display:swap}
 @font-face{font-family:Bagel;src:url(fonts/bagel.woff2) format("woff2");font-display:swap}
-:root{color-scheme:light;--bg:#fbfbfa;--ink:#1d1d1b;--soft:#62625d;--line:#e2e2de;--hot:#ff6a1f;--blue:#2447ff;--pad:clamp(16px,2vw,28px)}
+:root{color-scheme:light;--bg:#fbfbfa;--ink:#1d1d1b;--soft:#62625d;--line:#e2e2de;--hot:#ff6a1f;--blue:#2447ff;--pad:clamp(20px,2vw,28px)}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;scroll-padding-top:56px}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.45 Funnel,"Helvetica Neue",Arial,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
@@ -67,12 +67,12 @@ header .buy:active{transform:none}
 .banner input{outline:0;caret-color:var(--blue);flex:1;width:100%;border:0;background:none;padding:0 14px;font-size:16px}
 .banner input::placeholder{color:#62625d;opacity:1}
 .say{display:flex;align-items:center;gap:clamp(14px,1.6vw,24px);padding:clamp(16px,2vw,28px) var(--pad);border-block:1px solid var(--line)}
-.pic{flex:none;width:clamp(72px,7.4vw,104px);aspect-ratio:1;overflow:hidden;background:var(--ink)}
+.pic{flex:none;width:clamp(64px,7.4vw,104px);aspect-ratio:1;overflow:hidden;background:var(--ink)}
 .pic img{display:block;width:100%;height:100%;transition:transform .7s cubic-bezier(.2,.8,.2,1)}
 @media(hover:hover){.pic:hover img{transform:scale(1.1)}}
 .say h1{font-size:clamp(21px,2.8vw,38px);line-height:1.15;letter-spacing:-.03em;text-wrap:balance}
 </style>
-<section class="banner" aria-label="The name quanhoang, made of moving heat">
+<section class="banner" aria-label="The name quan, made of moving heat">
   <canvas id="name" aria-hidden="true"></canvas>
   <label><input id="word" maxlength="14" autocomplete="off" spellcheck="false" placeholder="Type your name" aria-label="Type your name to see it in heat"></label>
 </section>
@@ -90,19 +90,19 @@ header .buy:active{transform:none}
 .lib{display:contents}.lib h3{display:none}
 .cover{position:relative;grid-area:1/2;aspect-ratio:7/6;overflow:hidden;clip-path:inset(100% 0 0 0);visibility:hidden;transition:clip-path .65s cubic-bezier(.7,0,.15,1),visibility 0s .65s}
 .lib.on .cover{clip-path:inset(0);visibility:visible;z-index:1;transition:clip-path .65s cubic-bezier(.7,0,.15,1)}
-.lib>p{grid-area:2/1;align-self:end;padding:var(--pad);font-size:clamp(20px,1.9vw,26px);line-height:1.25;letter-spacing:-.02em;text-wrap:balance}
-.do{grid-area:2/2;display:flex;gap:10px;padding:var(--pad)}.do .btn{min-width:150px}
+.lib>p{grid-area:2/1;align-self:center;padding:var(--pad);font-size:clamp(20px,1.9vw,26px);line-height:1.25;letter-spacing:-.02em;text-wrap:balance}
+.do{grid-area:2/2;display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:var(--pad)}.do .btn{height:auto;min-height:60px;font-size:18px}
 .lib:not(.on)>p,.lib:not(.on)>.do{display:none}
 .banner canvas,.heat canvas{position:absolute;inset:0}
 .heat{background:#1b0836}
 @media(max-width:760px){
 .work{display:block;border:0}.list{display:none}
 .lib,.lib:not(.on){display:block;border-bottom:1px solid var(--line)}
-.lib h3{display:block;font-size:clamp(40px,12vw,64px);line-height:1;letter-spacing:-.045em;padding:22px var(--pad) 18px;white-space:nowrap}
+.lib h3{display:block;font-size:clamp(40px,12vw,64px);line-height:1;letter-spacing:-.045em;padding:var(--pad);white-space:nowrap}
 .cover,.lib.on .cover{clip-path:none;visibility:visible;transition:none;aspect-ratio:1;max-height:560px;width:100%}
-.lib:not(.on)>p,.lib>p{display:block;padding:18px var(--pad) 0;font-size:21px}
-.lib:not(.on)>.do,.do{display:flex;padding:18px var(--pad) 24px}.do .btn{flex:1;min-width:0;height:56px;font-size:18px}
-.banner{height:clamp(224px,57vw,380px)}}
+.lib:not(.on)>p,.lib>p{display:block;padding:var(--pad) var(--pad) 0;font-size:21px}
+.lib:not(.on)>.do,.do{display:grid;padding:var(--pad)}.do .btn{min-height:56px;padding-inline:12px}
+.banner{height:clamp(272px,74vw,440px)}}
 .heat{cursor:pointer}
 .ascii{background:#c3b5ff;display:grid;grid-template-columns:minmax(0,1fr);place-items:center;container-type:size}
 .ascii>canvas{position:absolute;inset:0;width:100%;height:100%}

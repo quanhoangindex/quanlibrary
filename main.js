@@ -8,9 +8,12 @@ const watch = (el, fn, at = .35) => new IntersectionObserver(e => fn(e.at(-1).is
 
 // ---- the name, in heat
 try {
-  const name = thermalWave($('name'), { text: 'quanhoang', preset: 'pollen', fontFamily: 'Bagel', fontWeight: 400, uppercase: false, letterSpacing: -.03, melt: .8, softness: .45, seed: 4, speed: .8, warp: 1.6, fit: { x: .5, y: .46, width: .9, height: .7 } });
+  // on phones the name sits higher, clear of the box below it
+  const small = matchMedia('(max-width: 760px)'), place = () => small.matches ? { x: .5, y: .4, width: .86, height: .6 } : { x: .5, y: .46, width: .9, height: .7 };
+  const name = thermalWave($('name'), { text: 'quan', preset: 'pollen', fontFamily: 'Bagel', fontWeight: 400, uppercase: false, letterSpacing: -.03, melt: .8, softness: .45, seed: 4, speed: .8, warp: 1.6, fit: place() });
+  small.addEventListener('change', () => name.set({ fit: place() }));
   let wait;
-  $('word').addEventListener('input', e => { clearTimeout(wait); wait = setTimeout(() => name.set({ text: e.target.value.trim() || 'quanhoang' }), 220); });
+  $('word').addEventListener('input', e => { clearTimeout(wait); wait = setTimeout(() => name.set({ text: e.target.value.trim() || 'quan' }), 220); });
 } catch (e) { console.warn(e); }
 
 // ---- the list on wide screens: point at a library and its preview slides in. Phones show both, one after the other.

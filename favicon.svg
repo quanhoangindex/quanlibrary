@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="7 7 128 128"><defs>
+    <linearGradient id="lg1" x1="67.6" y1="17" x2="67.6" y2="125" gradientUnits="userSpaceOnUse"><stop offset=".315" stop-color="#141414"/><stop offset=".589" stop-color="#2a2a2a"/><stop offset=".759" stop-color="#1c1c1c"/><stop offset="1" stop-color="#0e0e0e"/></linearGradient>
+    <linearGradient id="lg2" x1="128.3" y1="33.9" x2="67.6" y2="33.9" gradientUnits="userSpaceOnUse"><stop stop-color="#222"/><stop offset="1" stop-color="#141414"/></linearGradient>
+    <filter id="lsh" x="60" y="10" width="82" height="52" filterUnits="userSpaceOnUse"><feDropShadow dx="4" dy="2" stdDeviation="2" flood-opacity=".15"/></filter></defs>
+    <path fill="url(#lg1)" fill-rule="evenodd" d="M67.6275 91.235C78.803 91.235 87.8625 82.1755 87.8625 71C87.8625 59.8246 78.803 50.765 67.6275 50.765C56.452 50.765 47.3925 59.8246 47.3925 71C47.3925 82.1755 56.452 91.235 67.6275 91.235ZM67.6275 124.96C97.4288 124.96 121.587 100.801 121.587 71C121.587 41.1988 97.4288 17.04 67.6275 17.04C37.8262 17.04 13.6675 41.1988 13.6675 71C13.6675 100.801 37.8262 124.96 67.6275 124.96Z"/>
+    <path filter="url(#lsh)" fill="url(#lg2)" d="M67.6274 17.04H124.719C126.715 17.04 128.332 18.6578 128.332 20.6534C128.332 37.2836 114.851 50.765 98.2208 50.765H67.6274V17.04Z"/></svg>

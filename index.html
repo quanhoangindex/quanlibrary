@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>quanhoang</title>
+<meta name="description" content="Free effects for your website, by Quan Hoang, a product designer.">
+<link rel="canonical" href="https://quanhoangindex.github.io/quanlibrary/">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="website">
+<meta property="og:title" content="quanhoang">
+<meta property="og:description" content="Free effects for your website, by Quan Hoang, a product designer.">
+<meta property="og:url" content="https://quanhoangindex.github.io/quanlibrary/">
+<meta property="og:image" content="https://quanhoangindex.github.io/quanlibrary/img/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+@font-face{font-family:Funnel;src:url(fonts/funnel.woff2) format("woff2");font-weight:300 800;font-display:swap}
+@font-face{font-family:Bagel;src:url(fonts/bagel.woff2) format("woff2");font-display:swap}
+:root{color-scheme:light;--bg:#fbfbfa;--ink:#1d1d1b;--soft:#62625d;--line:#e2e2de;--hot:#ff6a1f;--blue:#2447ff;--pad:clamp(16px,2vw,28px)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:56px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.45 Funnel,"Helvetica Neue",Arial,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-underline-offset:4px;text-decoration-thickness:1px}
+h1,h2,h3,p{margin:0;font-weight:400}
+button,input{font:inherit;color:inherit;border-radius:0}
+:focus-visible{outline:2px solid var(--blue);outline-offset:3px}
+.page{max-width:1320px;margin:auto;border-inline:1px solid var(--line)}
+canvas{display:block;width:100%;height:100%}
+.btn{position:relative;display:inline-flex;align-items:center;justify-content:center;gap:12px;height:52px;padding:0 22px;overflow:hidden;isolation:isolate;border:1px solid var(--ink);background:var(--ink);color:#fff;font-weight:500;text-decoration:none;white-space:nowrap;touch-action:manipulation;transition:color .3s,border-color .3s,transform .35s cubic-bezier(.3,1.8,.5,1)}
+.btn::before{content:"";position:absolute;z-index:-1;inset:-1px;background:var(--fill,var(--blue));clip-path:inset(100% 0 0 0);transition:clip-path .4s cubic-bezier(.7,0,.15,1)}
+.btn svg{width:20px;height:20px;flex:none;transition:transform .4s cubic-bezier(.3,1.7,.5,1)}
+.btn.line{background:none;color:var(--ink);--fill:var(--ink)}
+.btn:active{transform:scale(.96);transition-duration:.08s}
+.lnk{text-decoration:none;background:linear-gradient(currentColor,currentColor) 0 calc(50% + .72em)/100% 1px no-repeat;transition:background-size .45s cubic-bezier(.7,0,.15,1),color .2s}
+.lnk:active{color:var(--blue)}
+@media(hover:hover){.btn:hover::before{clip-path:inset(0)}.btn:hover{border-color:var(--fill,var(--blue))}.btn.line:hover{color:#fff}.btn:hover .go{transform:translate(3px,-3px)}.btn:hover .git{transform:rotate(-10deg) scale(1.12)}.lnk:hover{background-size:0 1px;background-position:100% calc(50% + .72em)}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="page" id="top">
+
+<style>
+header{position:sticky;top:0;z-index:5;display:flex;align-items:stretch;height:56px;background:var(--bg);border-bottom:1px solid var(--line)}
+header a{display:flex;align-items:center;padding-inline:14px;text-decoration:none;white-space:nowrap}
+header .me{padding:0 var(--pad);margin-right:auto}
+header .me svg{height:36px;width:auto;overflow:visible;transition:transform .55s cubic-bezier(.3,1.7,.5,1)}
+@media(hover:hover){header .me:hover svg{transform:rotate(-14deg)}}header .me:active svg{transform:scale(.88)}
+header .buy{height:auto;padding-inline:24px;border:0;color:#fff}
+header .buy:active{transform:none}
+@media(max-width:560px){header .buy{padding-inline:18px}}
+</style>
+<header>
+  <a class="me" href="#top" aria-label="Quan Hoang, back to top"><svg viewBox="13.6 17 114.8 108" aria-hidden="true"><defs>
+    <linearGradient id="lg1" x1="67.6" y1="17" x2="67.6" y2="125" gradientUnits="userSpaceOnUse"><stop offset=".315" stop-color="#141414"/><stop offset=".589" stop-color="#2a2a2a"/><stop offset=".759" stop-color="#1c1c1c"/><stop offset="1" stop-color="#0e0e0e"/></linearGradient>
+    <linearGradient id="lg2" x1="128.3" y1="33.9" x2="67.6" y2="33.9" gradientUnits="userSpaceOnUse"><stop stop-color="#222"/><stop offset="1" stop-color="#141414"/></linearGradient>
+    <filter id="lsh" x="60" y="10" width="82" height="52" filterUnits="userSpaceOnUse"><feDropShadow dx="4" dy="2" stdDeviation="2" flood-opacity=".15"/></filter></defs>
+    <path fill="url(#lg1)" fill-rule="evenodd" d="M67.6275 91.235C78.803 91.235 87.8625 82.1755 87.8625 71C87.8625 59.8246 78.803 50.765 67.6275 50.765C56.452 50.765 47.3925 59.8246 47.3925 71C47.3925 82.1755 56.452 91.235 67.6275 91.235ZM67.6275 124.96C97.4288 124.96 121.587 100.801 121.587 71C121.587 41.1988 97.4288 17.04 67.6275 17.04C37.8262 17.04 13.6675 41.1988 13.6675 71C13.6675 100.801 37.8262 124.96 67.6275 124.96Z"/>
+    <path filter="url(#lsh)" fill="url(#lg2)" d="M67.6274 17.04H124.719C126.715 17.04 128.332 18.6578 128.332 20.6534C128.332 37.2836 114.851 50.765 98.2208 50.765H67.6274V17.04Z"/></svg></a>
+  <a class="btn buy" href="https://buymeacoffee.com/quanhoang">Buy me a coffee</a>
+</header>
+
+<style>
+.banner{position:relative;height:clamp(264px,34vw,460px);background:#d3df4a;overflow:hidden}
+.banner label{position:absolute;left:var(--pad);bottom:var(--pad);display:flex;background:#fbfbfa;color:#1d1d1b;height:44px;width:min(260px,calc(100% - 2*var(--pad)))}
+.banner label{transition:width .45s cubic-bezier(.7,0,.15,1),box-shadow .25s}.banner label:hover{box-shadow:inset 0 0 0 2px #1d1d1b}.banner label:focus-within{width:min(340px,calc(100% - 2*var(--pad)));box-shadow:inset 0 0 0 2px var(--blue)}
+.banner input{outline:0;caret-color:var(--blue);flex:1;width:100%;border:0;background:none;padding:0 14px;font-size:16px}
+.banner input::placeholder{color:#62625d;opacity:1}
+.say{display:flex;align-items:center;gap:clamp(14px,1.6vw,24px);padding:clamp(16px,2vw,28px) var(--pad);border-block:1px solid var(--line)}
+.pic{flex:none;width:clamp(72px,7.4vw,104px);aspect-ratio:1;overflow:hidden;background:var(--ink)}
+.pic img{display:block;width:100%;height:100%;transition:transform .7s cubic-bezier(.2,.8,.2,1)}
+@media(hover:hover){.pic:hover img{transform:scale(1.1)}}
+.say h1{font-size:clamp(21px,2.8vw,38px);line-height:1.15;letter-spacing:-.03em;text-wrap:balance}
+</style>
+<section class="banner" aria-label="The name quanhoang, made of moving heat">
+  <canvas id="name" aria-hidden="true"></canvas>
+  <label><input id="word" maxlength="14" autocomplete="off" spellcheck="false" placeholder="Type your name" aria-label="Type your name to see it in heat"></label>
+</section>
+<section class="say">
+  <div class="pic"><img src="img/quan.webp" width="280" height="280" alt="Portrait of Quan Hoang"></div>
+  <h1>Product designer who loves design, code and illustration.</h1>
+</section>
+
+<style>
+.work{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);grid-template-rows:auto auto;border-bottom:1px solid var(--line)}
+.list{grid-area:1/1;padding:clamp(18px,2vw,30px) var(--pad);display:flex;flex-direction:column;align-items:flex-start}
+.list button{border:0;background:none;padding:.04em 0;cursor:pointer;text-align:left;font-size:clamp(38px,4.7vw,66px);line-height:1.08;letter-spacing:-.045em;color:#85857f;white-space:nowrap;transition:color .25s,transform .45s cubic-bezier(.2,.9,.2,1)}
+.list button[aria-pressed=true]{color:var(--ink);transform:translateX(.42em)}
+@media(hover:hover){.list button[aria-pressed=false]:hover{color:#4a4a46;transform:translateX(.16em)}}.list button:active{color:var(--blue)}
+.lib{display:contents}.lib h3{display:none}
+.cover{position:relative;grid-area:1/2;aspect-ratio:7/6;overflow:hidden;clip-path:inset(100% 0 0 0);visibility:hidden;transition:clip-path .65s cubic-bezier(.7,0,.15,1),visibility 0s .65s}
+.lib.on .cover{clip-path:inset(0);visibility:visible;z-index:1;transition:clip-path .65s cubic-bezier(.7,0,.15,1)}
+.lib>p{grid-area:2/1;align-self:end;padding:var(--pad);font-size:clamp(20px,1.9vw,26px);line-height:1.25;letter-spacing:-.02em;text-wrap:balance}
+.do{grid-area:2/2;display:flex;gap:10px;padding:var(--pad)}.do .btn{min-width:150px}
+.lib:not(.on)>p,.lib:not(.on)>.do{display:none}
+.banner canvas,.heat canvas{position:absolute;inset:0}
+.heat{background:#1b0836}
+@media(max-width:760px){
+.work{display:block;border:0}.list{display:none}
+.lib,.lib:not(.on){display:block;border-bottom:1px solid var(--line)}
+.lib h3{display:block;font-size:clamp(40px,12vw,64px);line-height:1;letter-spacing:-.045em;padding:22px var(--pad) 18px;white-space:nowrap}
+.cover,.lib.on .cover{clip-path:none;visibility:visible;transition:none;aspect-ratio:1;max-height:560px;width:100%}
+.lib:not(.on)>p,.lib>p{display:block;padding:18px var(--pad) 0;font-size:21px}
+.lib:not(.on)>.do,.do{display:flex;padding:18px var(--pad) 24px}.do .btn{flex:1;min-width:0;height:56px;font-size:18px}
+.banner{height:clamp(224px,57vw,380px)}}
+.heat{cursor:pointer}
+.ascii{background:#c3b5ff;display:grid;grid-template-columns:minmax(0,1fr);place-items:center;container-type:size}
+.ascii>canvas{position:absolute;inset:0;width:100%;height:100%}
+.ui.wave{background:#ff8a5c;color:#1d1d1b;min-height:9.6em;overflow:hidden}.ui.wave>canvas{position:absolute;inset:0;width:100%;height:100%}.ui.wave .real{position:relative}.ui.wave p{color:#1d1d1b}.ui.wave h4{font-size:3.6em;line-height:.95}
+.ui img{display:block;width:100%;height:100%;object-fit:cover}.thumb{width:4.4em;height:4.4em;flex:none;overflow:hidden}.snap{height:9em}
+.board{position:relative;font-size:clamp(11.5px,2.35cqw,17px);width:min(37em,92%);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:.8em;align-items:start}
+.col{display:grid;gap:.8em;transform:translate(calc(var(--mx,0)*var(--d)),calc(var(--my,0)*var(--d)));transition:transform .5s cubic-bezier(.2,.8,.2,1)}
+.col:first-child{--d:10px;margin-top:2.6em}.col:last-child{--d:-14px}
+.ui{position:relative;background:#fff;padding:1.15em;cursor:pointer;transition:transform .45s cubic-bezier(.3,1.7,.5,1),box-shadow .35s}
+@media(hover:hover){.ui:hover{transform:translateY(-.35em);box-shadow:0 1.1em 1.8em -1em #35208a80}}
+.ui:active{transform:scale(.975);transition-duration:.1s}
+.ui h4{margin:0;font-size:1.32em;font-weight:500;letter-spacing:-.03em;line-height:1.15}
+.ui p{font-size:1em;line-height:1.3;color:var(--soft)}
+.ui canvas{display:block}
+.real{display:grid;gap:.85em}.row{display:flex;align-items:center;gap:.8em}.row>div:nth-child(2){flex:1}
+.wait{position:absolute;inset:1.15em;visibility:hidden;opacity:0;transition:opacity .4s,visibility 0s .4s;display:grid;gap:.85em;align-content:start;overflow:hidden}
+.ui.off .wait{visibility:inherit;opacity:1;transition:opacity .15s}.ui.off .real{visibility:hidden}
+.bit{overflow:hidden}
+.face{width:3.7em;height:3.7em;border-radius:50%;overflow:hidden;flex:none}
+.art{height:11.5em}
+.ui button{border:0;cursor:pointer;height:2.7em;padding:0 .7em;white-space:nowrap;background:#1d1d1b;color:#fff;font-size:1em;font-weight:500;line-height:1;transition:background .25s,color .25s,transform .35s cubic-bezier(.3,1.8,.5,1)}
+.ui button:hover{background:var(--blue)}.ui button:active{transform:scale(.92)}
+.ui button[aria-pressed=true]{background:#dcd6ff;color:#1d1d1b}
+.ui button.pale{background:#efeeea;color:#1d1d1b}.ui button.pale:hover{background:#dcd6ff}
+.ui .full{width:100%}
+.ui .play{width:2.9em;height:2.9em;padding:0;border-radius:50%;background:var(--hot);color:#1d1d1b;display:grid;place-items:center;flex:none}
+.play svg{width:1.3em;height:1.3em;fill:currentColor}
+.track{height:.35em;background:#efeeea;overflow:hidden}.track i{display:block;height:100%;background:#1d1d1b;transform-origin:0 0;transform:scaleX(var(--at,.32))}
+@media(max-width:760px){.ascii .board{font-size:clamp(11.5px,3.35cqw,19px)}.col:first-child{margin-top:1.6em}.ui.extra{display:none}.ui.wave{min-height:7em}.ui.wave h4{font-size:2.8em}.snap{height:11em}}
+</style>
+<main id="work" aria-label="Libraries">
+  <div class="work">
+    <div class="list" role="group" aria-label="Choose a library">
+      <button type="button" aria-pressed="true">Thermal Wave</button>
+      <button type="button" aria-pressed="false">ASCII Reveal</button>
+    </div>
+    <article class="lib on">
+      <h3>Thermal Wave</h3>
+      <div class="cover heat" id="hot" role="img" aria-label="A short word melting into moving heat"><canvas id="heat"></canvas></div>
+      <p>Words and logos that melt into moving heat.</p>
+      <div class="do"><a class="btn" href="https://quanhoangindex.github.io/thermal-wave/" aria-label="Try Thermal Wave">Try it <svg class="go" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 15 15 5M7 5h8v8"/></svg></a><a class="btn line" href="https://github.com/quanhoangindex/thermal-wave" aria-label="Thermal Wave on GitHub"><svg class="git" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg> GitHub</a></div>
+    </article>
+    <article class="lib">
+      <h3>ASCII Reveal</h3>
+      <div class="cover ascii" id="ascii"><canvas id="drift" aria-hidden="true"></canvas>
+        <div class="board" id="board">
+          <div class="col">
+            <div class="ui" data-wait="12,2,4"><div class="real">
+              <div class="snap"><img src="img/flowers.webp" alt="A profile in silhouette, filled with red flowers"></div>
+              <div><h4>Mai Lind</h4><p>Makes flower prints</p></div>
+              <button class="full" type="button" data-ascii="fade" data-on="Following" aria-pressed="false">Follow</button>
+            </div><div class="wait" aria-hidden="true"></div></div>
+            <div class="ui extra" data-wait="2,5"><div class="real">
+              <div class="row"><div class="thumb"><img src="img/city.webp" alt="A city at night, lit in blue and green"></div><div><h4>Rooftop at eight?</h4><p>Best view in town</p></div></div>
+              <div class="row" data-ascii="fade" style="gap:.6em"><button type="button" style="flex:1" data-on="See you" aria-pressed="false">Yes</button><button type="button" class="pale" style="flex:1" data-on="Noted" aria-pressed="false">Later</button></div>
+            </div><div class="wait" aria-hidden="true"></div></div>
+          </div>
+          <div class="col">
+            <div class="ui" data-wait="18,2"><div class="real">
+              <div class="art"><img src="img/train.webp" alt="A man in profile beside a train rushing past"></div>
+              <div class="row"><div style="flex:1"><h4>Slow Burn</h4><p>Night Shift</p></div><button class="play" type="button" data-ascii="fade" aria-label="Play Slow Burn" aria-pressed="false"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M6 4l11 6-11 6z"/></svg></button></div>
+              <div class="track" data-ascii="fade"><i></i></div>
+            </div><div class="wait" aria-hidden="true"></div></div>
+            <div class="ui wave" data-wait="4,2"><canvas id="soft" width="320" height="200" aria-hidden="true"></canvas><div class="real">
+              <h4>18°</h4><p>Golden light until nine</p>
+            </div><div class="wait" aria-hidden="true"></div></div>
+          </div>
+        </div>
+      </div>
+      <p>A loading effect for React that makes the wait look good.</p>
+      <div class="do"><a class="btn" href="https://quanhoangindex.github.io/ascii-reveal/" aria-label="Try ASCII Reveal">Try it <svg class="go" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 15 15 5M7 5h8v8"/></svg></a><a class="btn line" href="https://github.com/quanhoangindex/ascii-reveal" aria-label="ASCII Reveal on GitHub"><svg class="git" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg> GitHub</a></div>
+    </article>
+  </div>
+</main>
+
+<style>
+.help{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);border-bottom:1px solid var(--line)}
+.help .txt{padding:var(--pad);display:flex;flex-direction:column;align-items:flex-start;gap:10px}
+.help h2{text-wrap:balance;font-size:clamp(30px,3.2vw,46px);line-height:1.05;letter-spacing:-.04em}
+.help p{color:var(--soft);max-width:38ch}
+.act{display:flex;flex-wrap:wrap;gap:6px 22px;align-items:center;margin-top:auto;padding-top:18px}
+.act a{display:inline-flex;align-items:center;min-height:44px}
+.cafe{background:var(--hot);display:grid;place-items:center;height:320px}
+.set{transition:transform .7s cubic-bezier(.3,1.7,.5,1);position:relative;height:250px;aspect-ratio:1;border-radius:50%;background:#fff6ea;box-shadow:0 14px 0 -4px #d14d0c,inset 0 0 0 8px #fbe6cf}
+.set::before{content:"";position:absolute;left:78%;top:42%;width:24%;height:16%;border-radius:40px;background:#fff;box-shadow:0 6px 0 #e8cdb0}
+.cup{transition:transform .7s cubic-bezier(.3,1.7,.5,1);position:absolute;inset:17%;border-radius:50%;background:#fff;box-shadow:0 9px 0 #e8cdb0;padding:5.5%}
+.cup div{width:100%;height:100%;border-radius:50%;overflow:hidden;background:#5a2a12}
+@media(hover:hover){.cafe:hover .set,.help:has(.btn:hover) .set{transform:rotate(-24deg) scale(1.05)}.cafe:hover .cup,.help:has(.btn:hover) .cup{transform:scale(1.04)}}.cafe:active .set{transform:rotate(-24deg) scale(.95)}
+@media(max-width:760px){.help{grid-template-columns:1fr}.cafe{order:-1;height:280px}.set{height:210px}}
+</style>
+<section class="help" id="support">
+  <div class="txt"><h2>Free, but fuelled by coffee.</h2><p>Everything here is free and stays free. If it saved you an afternoon, a coffee is a lovely thank you.</p>
+  <div class="act"><a class="btn" href="https://buymeacoffee.com/quanhoang">Buy me a coffee</a></div></div>
+  <div class="cafe"><div class="set"><div class="cup"><div><canvas id="coffee" aria-hidden="true"></canvas></div></div></div></div>
+</section>
+
+<style>
+footer{display:flex;flex-wrap:wrap;gap:4px 24px;align-items:center;padding:14px var(--pad);color:var(--soft)}
+footer a{display:inline-flex;align-items:center;min-height:44px}footer span{margin-right:auto}
+</style>
+<footer><span>Made by Quan. Both libraries are MIT licensed.</span><a class="lnk" href="https://github.com/quanhoangindex">GitHub</a><a class="lnk" href="#top">Back to top</a></footer>
+</div>
+
+<style>
+.sheet{position:fixed;z-index:20;left:50%;bottom:calc(16px + env(safe-area-inset-bottom,0px));width:min(520px,calc(100% - 24px));display:flex;align-items:center;gap:14px;padding:10px 10px 10px 14px;background:#fff;border:1px solid var(--line);box-shadow:0 22px 50px -14px #1d1d1b59,0 3px 10px #1d1d1b14;transform:translate(-50%,calc(100% + 40px));visibility:hidden;transition:transform .7s cubic-bezier(.2,1.15,.3,1),visibility 0s .7s}
+.sheet.up{transform:translate(-50%,0);visibility:visible;transition:transform .7s cubic-bezier(.2,1.15,.3,1)}
+.sheet p{flex:1;font-size:17px;line-height:1.2;letter-spacing:-.015em}
+.sheet p{white-space:nowrap}.sheet .n{display:none}
+.sheet .btn{height:48px;padding-inline:18px}
+.mug{position:relative;flex:none;width:44px;height:44px;border-radius:50%;background:var(--hot);padding:7px;transition:transform .55s cubic-bezier(.3,1.7,.5,1)}
+.mug i{display:block;width:100%;height:100%;border-radius:50%;border:3px solid #fff;background:conic-gradient(#2a1007,#c98b52,#4a2210,#8c4a20,#2a1007,#c98b52,#4a2210,#8c4a20,#2a1007);animation:stir 7s linear infinite}
+@keyframes stir{to{transform:rotate(1turn)}}
+.shut{flex:none;width:44px;height:48px;border:0;background:none;color:var(--soft);cursor:pointer;display:grid;place-items:center;margin-left:-8px;transition:color .2s}
+.shut svg{width:18px;height:18px;transition:transform .4s cubic-bezier(.3,1.7,.5,1)}
+@media(hover:hover){.sheet:hover .mug{transform:rotate(-14deg) scale(1.08)}.shut:hover{color:var(--ink)}.shut:hover svg{transform:rotate(90deg)}}.shut:active svg{transform:scale(.8)}
+@media(max-width:430px){.sheet{gap:10px;padding-left:10px}.sheet .w{display:none}.sheet .n{display:inline}.sheet .btn{padding-inline:14px}.shut{width:36px}}
+</style>
+<aside class="sheet" id="sheet" aria-label="Support">
+  <span class="mug" aria-hidden="true"><i></i></span>
+  <p>Like <span class="w">what you see</span><span class="n">it</span>?</p>
+  <a class="btn" href="https://buymeacoffee.com/quanhoang" aria-label="Buy me a coffee">Buy me a coffee</a>
+  <button class="shut" id="shut" type="button" aria-label="Close"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 4l10 10M14 4L4 14"/></svg></button>
+</aside>
+<script type="module" src="main.js"></script>
+</body>
+</html>

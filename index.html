@@ -82,24 +82,29 @@ header .buy:active{transform:none}
 </section>
 
 <style>
-.work{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);grid-template-rows:auto auto;border-bottom:1px solid var(--line)}
+:root{--dock:94px}
+.track-lib{--h:clamp(430px,calc(100svh - 56px),1040px);height:calc(var(--h) + 120svh)}
+.work{position:sticky;top:calc(56px + max(0px,(100svh - 56px - var(--h))/2));height:var(--h);display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);grid-template-rows:minmax(0,1fr) auto;padding-bottom:var(--dock);border-bottom:1px solid var(--line);transition:padding .5s cubic-bezier(.2,.9,.2,1)}
 .list{grid-area:1/1;padding:clamp(18px,2vw,30px) var(--pad);display:flex;flex-direction:column;align-items:flex-start}
 .list button{border:0;background:none;padding:.04em 0;cursor:pointer;text-align:left;font-size:clamp(38px,4.7vw,66px);line-height:1.08;letter-spacing:-.045em;color:#85857f;white-space:nowrap;transition:color .25s,transform .45s cubic-bezier(.2,.9,.2,1)}
 .list button[aria-pressed=true]{color:var(--ink);transform:translateX(.42em)}
 @media(hover:hover){.list button[aria-pressed=false]:hover{color:#4a4a46;transform:translateX(.16em)}}.list button:active{color:var(--blue)}
 .lib{display:contents}.lib h3{display:none}
-.cover{position:relative;grid-area:1/2;aspect-ratio:7/6;overflow:hidden;clip-path:inset(100% 0 0 0);visibility:hidden;transition:clip-path .65s cubic-bezier(.7,0,.15,1),visibility 0s .65s}
-.lib.on .cover{clip-path:inset(0);visibility:visible;z-index:1;transition:clip-path .65s cubic-bezier(.7,0,.15,1)}
+.cover{position:relative;grid-area:1/2;overflow:hidden;clip-path:inset(0 0 var(--cut,0%) 0);transform:translateY(var(--cut,0%))}
+.lib+.lib .cover{--cut:100%}
+.cover{opacity:.999} /* keeps browsers from dropping parts of a canvas that is half covered */
+.lib.on>p,.lib.on>.do{animation:rise .5s cubic-bezier(.2,.9,.2,1)}
+@keyframes rise{from{opacity:0;transform:translateY(12px)}}
 .lib>p{grid-area:2/1;align-self:center;padding:var(--pad);font-size:clamp(20px,1.9vw,26px);line-height:1.25;letter-spacing:-.02em;text-wrap:balance}
 .do{grid-area:2/2;align-self:center;display:flex;gap:10px;padding:var(--pad) 0}.do .btn{min-width:150px}
 .lib:not(.on)>p,.lib:not(.on)>.do{display:none}
 .banner canvas,.heat canvas{position:absolute;inset:0}
 .heat{background:#1b0836}
 @media(max-width:760px){
-.work{display:block;border:0}.list{display:none}
+.track-lib{height:auto}.work{position:static;height:auto;padding:0;display:block;border:0}.lib>p,.lib>.do{animation:none!important}.list{display:none}
 .lib,.lib:not(.on){display:block;border-bottom:1px solid var(--line)}
 .lib h3{display:block;font-size:clamp(40px,12vw,64px);line-height:1;letter-spacing:-.045em;padding:var(--pad);white-space:nowrap}
-.cover,.lib.on .cover{clip-path:none;visibility:visible;transition:none;aspect-ratio:1;max-height:560px;width:auto;margin-inline:var(--pad)}
+.lib .cover,.lib+.lib .cover{clip-path:none;transform:none;aspect-ratio:5/4;max-height:520px;width:auto;margin-inline:var(--pad)}
 .lib:not(.on)>p,.lib>p{display:block;padding:var(--pad) var(--pad) 0;font-size:21px}
 .lib:not(.on)>.do,.do{display:flex;padding:var(--pad)}.do .btn{flex:1;min-width:0;height:56px;font-size:18px}
 .banner{height:clamp(288px,79vw,460px)}.banner label{bottom:42px}}
@@ -108,7 +113,7 @@ header .buy:active{transform:none}
 .ascii>canvas{position:absolute;inset:0;width:100%;height:100%}
 .ui.wave{background:#ff8a5c;color:#1d1d1b;min-height:9.6em;overflow:hidden}.ui.wave>canvas{position:absolute;inset:0;width:100%;height:100%}.ui.wave .real{position:relative}.ui.wave p{color:#1d1d1b}.ui.wave h4{font-size:3.6em;line-height:.95}
 .ui img{display:block;width:100%;height:100%;object-fit:cover}.thumb{width:4.4em;height:4.4em;flex:none;overflow:hidden}.snap{height:9em}
-.board{position:relative;font-size:clamp(11.5px,2.35cqw,17px);width:min(37em,92%);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:.8em;align-items:start}
+.board{position:relative;font-size:clamp(10px,min(2.35cqw,2.85cqh),17px);width:min(37em,92%);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:.8em;align-items:start}
 .col{display:grid;gap:.8em;transform:translate(calc(var(--mx,0)*var(--d)),calc(var(--my,0)*var(--d)));transition:transform .5s cubic-bezier(.2,.8,.2,1)}
 .col:first-child{--d:10px;margin-top:2.6em}.col:last-child{--d:-14px}
 .ui{position:relative;background:#fff;padding:1.15em;cursor:pointer;transition:transform .45s cubic-bezier(.3,1.7,.5,1),box-shadow .35s}
@@ -131,9 +136,10 @@ header .buy:active{transform:none}
 .ui .play{width:2.9em;height:2.9em;padding:0;border-radius:50%;background:var(--hot);color:#1d1d1b;display:grid;place-items:center;flex:none}
 .play svg{width:1.3em;height:1.3em;fill:currentColor}
 .track{height:.35em;background:#efeeea;overflow:hidden}.track i{display:block;height:100%;background:#1d1d1b;transform-origin:0 0;transform:scaleX(var(--at,.32))}
-@media(max-width:760px){.ascii .board{font-size:clamp(11.5px,3.35cqw,19px)}.col:first-child{margin-top:1.6em}.ui.extra{display:none}.ui.wave{min-height:7em}.ui.wave h4{font-size:2.8em}.snap{height:11em}}
+@media(max-width:760px){.ascii .board{font-size:clamp(11px,3.35cqw,19px)}.col:first-child{margin-top:1.4em}.art{height:8em}.ui.extra{display:none}.ui.wave{min-height:7em}.ui.wave h4{font-size:2.8em}.snap{height:8em}}
 </style>
 <main id="work" aria-label="Libraries">
+  <div class="track-lib" id="track">
   <div class="work">
     <div class="list" role="group" aria-label="Choose a library">
       <button type="button" aria-pressed="true">Thermal Wave</button>
@@ -175,6 +181,7 @@ header .buy:active{transform:none}
       <p>A loading effect for React that makes the wait look good.</p>
       <div class="do"><a class="btn" href="https://quanhoangindex.github.io/ascii-reveal/" aria-label="Try ASCII Reveal">Try it <svg class="go" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 15 15 5M7 5h8v8"/></svg></a><a class="btn line" href="https://github.com/quanhoangindex/ascii-reveal" aria-label="ASCII Reveal on GitHub"><svg class="git" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg> GitHub</a></div>
     </article>
+  </div>
   </div>
 </main>
 

@@ -16,20 +16,34 @@ try {
   $('word').addEventListener('input', e => { clearTimeout(wait); wait = setTimeout(() => name.set({ text: e.target.value.trim() || 'quan' }), 220); });
 } catch (e) { console.warn(e); }
 
-// ---- the list on wide screens: point at a library and its preview slides in. Phones show both, one after the other.
-const phone = matchMedia('(max-width: 760px)'), libs = [...document.querySelectorAll('.lib')], picks = [...document.querySelectorAll('.list button')], shown = [];
-let now = 0;
-const live = i => phone.matches || now === i;
-const pick = n => {
-  if (n === now) return; now = n;
-  picks.forEach((b, i) => b.setAttribute('aria-pressed', i === n)); libs.forEach((l, i) => l.classList.toggle('on', i === n)); shown[n]?.();
-};
-picks.forEach((b, i) => {
-  let wait;
-  b.addEventListener('click', () => pick(i));
-  b.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') wait = setTimeout(pick, 90, i); });
-  b.addEventListener('pointerleave', () => clearTimeout(wait));
-});
+// ---- the library section. On wide screens it holds still while you scroll: each preview slides up over the one before it,
+// and the name, text and buttons follow. Phones show the libraries one after the other.
+const phone = matchMedia('(max-width: 760px)'), track = $('track'), libs = [...document.querySelectorAll('.lib')], picks = [...document.querySelectorAll('.list button')], shown = [];
+const seen = libs.map((_, i) => i ? 0 : 1); // how much of each preview has slid in, 0 to 1
+const live = i => phone.matches || (seen[i] > .02 && !(seen[i + 1] > .98));
+{
+  let now = 0, at = -1;
+  const span = () => track.offsetHeight - track.firstElementChild.offsetHeight;
+  const goal = () => Math.max(0, Math.min(1, (parseFloat(getComputedStyle(track.firstElementChild).top) - track.getBoundingClientRect().top) / span()));
+  const draw = p => libs.forEach((l, i) => {
+    if (!i) return;
+    const x = Math.max(0, Math.min(1, (p * libs.length - i + .36) / .72)), k = calm ? +(x >= .5) : x * x * (3 - 2 * x);
+    if (seen[i] <= .02 && k > .02) shown[i]?.();
+    seen[i] = k; l.querySelector('.cover').style.setProperty('--cut', `${(1 - k) * 100}%`);
+  });
+  const name = () => {
+    const n = seen.findLastIndex(k => k >= .5); if (n === now) return; now = n;
+    picks.forEach((b, i) => b.setAttribute('aria-pressed', i === n)); libs.forEach((l, i) => l.classList.toggle('on', i === n));
+  };
+  const run = () => {
+    requestAnimationFrame(run); if (phone.matches || !span()) return;
+    const g = goal(); if (Math.abs(g - at) < .0005) return;
+    at = at < 0 || calm ? g : at + (g - at) * .16; draw(at); name();
+  };
+  run();
+  // a click on a name scrolls to its place
+  picks.forEach((b, i) => b.addEventListener('click', () => scrollTo({ top: scrollY + track.getBoundingClientRect().top - parseFloat(getComputedStyle(track.firstElementChild).top) + span() * (i ? (i + .55) / libs.length : 0), behavior: calm ? 'auto' : 'smooth' })));
+}
 
 // ---- Thermal Wave: the heat travels, the source circles, the letters breathe, and the word changes
 try {
@@ -73,7 +87,7 @@ try {
   const box = $('ascii'); let on = false;
   const all = first => uis.forEach((play, i) => setTimeout(() => play(first ? null : { }, 900 + i * 260), first ? 0 : i * 160));
   shown[1] = () => { if (!calm) all(true); };
-  let met = false; watch(box, v => { on = v; if (v && phone.matches && !met) { met = true; shown[1](); } }, .25);
+  let met = false; watch(box, v => on = v, 0); watch(box, v => { if (v && phone.matches && !met) { met = true; shown[1](); } }, .25);
   let touched = 0; board.addEventListener('pointermove', () => touched = Date.now());
   if (!calm) setInterval(() => on && live(1) && !document.hidden && Date.now() - touched > 4000 && all(false), 9000);
 
@@ -86,7 +100,7 @@ try {
   });
 
   // the background: a soft gradient wave with characters drifting over it. The same wave fills the weather card.
-  const sea = document.createElement('canvas'); box.prepend(sea); // it has to be on the page for the effect to know its size
+  const sea = document.createElement('canvas'); sea.style.opacity = 0; box.prepend(sea); // it has to be on the page for the effect to know its size
   const soft = $('soft'), sg = soft.getContext('2d');
   const wave = thermalWave(sea, { text: '', palette: ['#8b7bff', '#b39cff', '#ff9bd2', '#ff9a5c', '#ffe9b8'], pattern: 'flow', speed: 1, warp: 1, scale: .75, backgroundHeat: .5, grain: .015, seed: 12, paused: true });
   const cv = $('drift'), g = cv.getContext('2d'), ramp = ' ·:░▒▓', CW = 11, CH = 17; let tiles = [], W, H, D, px = -999, py = -999, last = 0;
@@ -120,7 +134,7 @@ try {
 {
   const sheet = $('sheet'); let ready = false, near = false, shut = false;
   try { shut = sessionStorage.getItem('sheet') === 'shut'; } catch {}
-  const show = () => sheet.classList.toggle('up', ready && !near && !shut);
+  const show = () => { sheet.classList.toggle('up', ready && !near && !shut); document.documentElement.style.setProperty('--dock', shut ? '28px' : '94px'); }; // the library section keeps clear of the sheet
   new IntersectionObserver(e => { near = e.at(-1).isIntersecting || e.at(-1).boundingClientRect.top < 0; show(); }).observe($('support'));
   setTimeout(() => { ready = true; show(); }, 1600);
   $('shut').addEventListener('click', () => { shut = true; show(); try { sessionStorage.setItem('sheet', 'shut'); } catch {} });

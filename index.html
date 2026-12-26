@@ -66,11 +66,11 @@ header .buy:active{transform:none}
 .banner label{transition:width .45s cubic-bezier(.7,0,.15,1),box-shadow .25s}.banner label:hover{box-shadow:inset 0 0 0 2px #1d1d1b}.banner label:focus-within{width:min(340px,calc(100% - 2*var(--pad)));box-shadow:inset 0 0 0 2px var(--blue)}
 .banner input{outline:0;caret-color:var(--blue);flex:1;width:100%;border:0;background:none;padding:0 14px;font-size:16px}
 .banner input::placeholder{color:#62625d;opacity:1}
-.say{display:flex;align-items:center;gap:clamp(14px,1.6vw,24px);padding:clamp(16px,2vw,28px) var(--pad);border-block:1px solid var(--line)}
-.pic{flex:none;width:clamp(64px,7.4vw,104px);aspect-ratio:1;overflow:hidden;background:var(--ink)}
+.say{display:flex;flex-direction:column;align-items:center;gap:clamp(14px,1.4vw,20px);padding:0 var(--pad) clamp(24px,2.6vw,36px);text-align:center;border-block:1px solid var(--line)}
+.pic{position:relative;z-index:1;margin-top:clamp(-40px,-2.9vw,-26px);flex:none;width:clamp(64px,7.4vw,104px);aspect-ratio:1;overflow:hidden;background:var(--ink)}
 .pic img{display:block;width:100%;height:100%;transition:transform .7s cubic-bezier(.2,.8,.2,1)}
 @media(hover:hover){.pic:hover img{transform:scale(1.1)}}
-.say h1{font-size:clamp(21px,2.8vw,38px);line-height:1.15;letter-spacing:-.03em;text-wrap:balance}
+.say h1{font-size:clamp(19px,2.1vw,28px);line-height:1.2;letter-spacing:-.03em;text-wrap:balance}
 </style>
 <section class="banner" aria-label="The name quan, made of moving heat">
   <canvas id="name" aria-hidden="true"></canvas>
@@ -102,7 +102,7 @@ header .buy:active{transform:none}
 .cover,.lib.on .cover{clip-path:none;visibility:visible;transition:none;aspect-ratio:1;max-height:560px;width:auto;margin-inline:var(--pad)}
 .lib:not(.on)>p,.lib>p{display:block;padding:var(--pad) var(--pad) 0;font-size:21px}
 .lib:not(.on)>.do,.do{display:flex;padding:var(--pad)}.do .btn{flex:1;min-width:0;height:56px;font-size:18px}
-.banner{height:clamp(272px,74vw,440px)}}
+.banner{height:clamp(288px,79vw,460px)}.banner label{bottom:42px}}
 .heat{cursor:pointer}
 .ascii{background:#c3b5ff;display:grid;grid-template-columns:minmax(0,1fr);place-items:center;container-type:size}
 .ascii>canvas{position:absolute;inset:0;width:100%;height:100%}

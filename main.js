@@ -9,7 +9,7 @@ const watch = (el, fn, at = .35) => new IntersectionObserver(e => fn(e.at(-1).is
 // ---- the name, in heat
 try {
   // on phones the name sits higher, clear of the box below it
-  const small = matchMedia('(max-width: 760px)'), place = () => small.matches ? { x: .5, y: .4, width: .86, height: .6 } : { x: .5, y: .46, width: .9, height: .7 };
+  const small = matchMedia('(max-width: 760px)'), place = () => small.matches ? { x: .5, y: .385, width: .86, height: .56 } : { x: .5, y: .46, width: .9, height: .7 };
   const name = thermalWave($('name'), { text: 'quan', preset: 'pollen', fontFamily: 'Bagel', fontWeight: 400, uppercase: false, letterSpacing: -.03, melt: .8, softness: .45, seed: 4, speed: .8, warp: 1.6, fit: place() });
   small.addEventListener('change', () => name.set({ fit: place() }));
   let wait;
